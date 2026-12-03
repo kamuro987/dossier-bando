@@ -175,6 +175,111 @@
       "email": "info@csi.milano.it",
       "inviato": "2026-11-24",
       "message_id": "<202611241538.56927287426@smtp-relay.mailin.fr>"
+    },
+    {
+      "nome": "UISP Comitato Territoriale Latina",
+      "territorio": "della provincia di Latina",
+      "email": "latina@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Territoriale Lazio Sud-Est",
+      "territorio": "del Lazio sud-orientale",
+      "email": "laziosudest@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Territoriale Rieti Sabina",
+      "territorio": "di Rieti e della Sabina",
+      "email": "rietisabina@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Territoriale Viterbo",
+      "territorio": "della provincia di Viterbo",
+      "email": "viterbo@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Territoriale Civitavecchia",
+      "territorio": "di Civitavecchia e del litorale nord",
+      "email": "civitavecchia@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "AICS Comitato Provinciale Latina",
+      "territorio": "della provincia di Latina",
+      "email": "latina@aics.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "AICS Comitato Provinciale Frosinone",
+      "territorio": "della provincia di Frosinone",
+      "email": "frosinone@aics.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "AICS Comitato Provinciale Rieti",
+      "territorio": "della provincia di Rieti",
+      "email": "rieti@aics.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "AICS Comitato Provinciale Viterbo",
+      "territorio": "della provincia di Viterbo",
+      "email": "viterbo@aics.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "CSV Sardegna Solidale",
+      "territorio": "della Sardegna",
+      "email": "csv@sardegnasolidale.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Regionale Puglia",
+      "territorio": "della Puglia",
+      "email": "puglia@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Territoriale Bari",
+      "territorio": "di Bari e provincia",
+      "email": "bari@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Territoriale Lecce",
+      "territorio": "di Lecce e provincia",
+      "email": "lecce@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Territoriale Taranto",
+      "territorio": "di Taranto e provincia",
+      "email": "taranto@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
+    },
+    {
+      "nome": "UISP Comitato Regionale Veneto",
+      "territorio": "del Veneto",
+      "email": "veneto@uisp.it",
+      "inviato": "2026-12-03",
+      "via": "info@"
     }
   ]
 }
