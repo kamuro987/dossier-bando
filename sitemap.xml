@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://dossierbando.it/</loc></url>
-  <url><loc>https://dossierbando.it/bollettino.html</loc><changefreq>weekly</changefreq></url>
+  <url><loc>https://dossierbando.it/bollettino.html</loc><lastmod>2026-12-06</lastmod><changefreq>weekly</changefreq></url>
   <url><loc>https://dossierbando.it/dossier.html</loc></url>
   <url><loc>https://dossierbando.it/privacy.html</loc></url>
   <url><loc>https://dossierbando.it/bandi/fabbrica-spazi-civici-gioventu.html</loc><lastmod>2026-11-22</lastmod></url>
@@ -9,4 +9,7 @@
   <url><loc>https://dossierbando.it/bandi/beni-confiscati-fondazione-con-il-sud.html</loc><lastmod>2026-11-22</lastmod></url>
   <url><loc>https://dossierbando.it/bandi/call-for-ideas-fondazione-allianz-umana-mente.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://dossierbando.it/bandi/progetti-rilevanza-regionale-odv-aps-regione-calabria.html</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://dossierbando.it/bandi/otto-per-mille-valdese-2027.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://dossierbando.it/bandi/incentivi-ets-assunzione-persone-con-disabilita.html</loc><lastmod>2026-12-06</lastmod></url>
+  <url><loc>https://dossierbando.it/bandi/premio-edufin-index-donne-che-contano.html</loc><lastmod>2026-12-06</lastmod></url>
 </urlset>
