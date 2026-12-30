@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#122642">
+<title>Segreteria ASD</title>
+<style>
+:root{--navy:#122642;--navy2:#1d3a63;--orange:#e8782e;--cream:#f7f2e8;--bg:#f4f5f8;--card:#fff;--text:#1b2430;--muted:#6b7585;--ok:#1f9d63;--warn:#d98a00;--bad:#d1433b;--line:#e4e7ee}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;padding:14px 18px 12px;padding-top:calc(14px + env(safe-area-inset-top))}
+header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.2px}
+header .sub{font-size:13px;opacity:.75;margin-top:2px}
+main{padding:14px 14px 96px;max-width:720px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;background:none;border:0;color:var(--muted);font-size:11px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--navy);font-weight:700}
+nav button.on svg{color:var(--orange)}
+.card{background:var(--card);border-radius:14px;padding:14px 16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(18,38,66,.07)}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px rgba(18,38,66,.07)}
+.stat b{display:block;font-size:24px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1;min-width:0}
+.row .t{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:13px;color:var(--muted);margin-top:2px}
+.avatar{width:38px;height:38px;border-radius:50%;background:var(--cream);color:var(--navy);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px;white-space:nowrap}
+.b-ok{background:#e3f5ec;color:var(--ok)}.b-warn{background:#fff3dc;color:var(--warn)}.b-bad{background:#fde7e5;color:var(--bad)}.b-mut{background:#eef0f4;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:11px;padding:11px 16px;font-size:15px;font-weight:600;background:var(--navy);color:#fff}
+.btn.o{background:var(--orange)}.btn.l{background:#eef0f4;color:var(--navy)}.btn.r{background:#fde7e5;color:var(--bad)}
+.btn.full{width:100%}
+.fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:50%;background:var(--orange);color:#fff;border:0;font-size:30px;box-shadow:0 4px 14px rgba(232,120,46,.45);z-index:4}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--text)}
+textarea{min-height:90px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+.search{margin-bottom:12px}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:14px}
+.modal-bg{position:fixed;inset:0;background:rgba(10,20,35,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.modal{background:#fff;width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom))}
+.modal h3{margin:0 0 6px;color:var(--navy)}
+.actions{display:flex;gap:10px;margin-top:16px}
+.actions .btn{flex:1}
+.check{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.check input{width:24px;height:24px;flex:none;accent-color:var(--orange)}
+.seg{display:flex;background:#eef0f4;border-radius:11px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px;border-radius:9px;font-weight:600;color:var(--muted);font-size:14px}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:6px 11px;font-size:13px}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;z-index:30;opacity:0;transition:.25s;pointer-events:none}
+.toast.on{opacity:1}
+.pro{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff}
+.pro h2{color:#fff}
+.muted{color:var(--muted);font-size:13px}
+.right{text-align:right}
+.big{font-size:22px;font-weight:700;color:var(--navy)}
+a{color:var(--navy2)}
+</style>
+</head>
+<body>
+<header><h1 id="hTitle">Segreteria ASD</h1><div class="sub" id="hSub"></div></header>
+<main id="view"></main>
+<button class="fab" id="fab" style="display:none">+</button>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+<script>
+const IS_PRO = (window.APP_PRO === true) || /[?&]pro=1/.test(location.search);
+const FREE_LIMIT = 30;
+const KEY = 'segreteria_asd_v1';
+const GIORNI = ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
+let D, tab = 'oggi', presCorso = null, presData = today(), quoteMese = today().slice(0,7), qSoci = '', sociFiltro = 'tutti';
+
+function today(){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmtD(s){if(!s)return '';const[a,m,g]=s.split('-');return g+'/'+m+'/'+a}
+function eur(n){return (Number(n)||0).toLocaleString('it-IT',{style:'currency',currency:'EUR'})}
+function daysTo(s){if(!s)return null;return Math.round((new Date(s+'T12:00')-new Date(today()+'T12:00'))/864e5)}
+function load(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){D=null}
+  D=Object.assign({assoc:{nome:'',stagione:''},soci:[],corsi:[],presenze:{},quote:[],scadenze:[]},D||{})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){toast('Errore di salvataggio')}}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),1800)}
+function socio(id){return D.soci.find(s=>s.id===id)}
+function nomeS(s){return s?((s.cognome||'')+' '+(s.nome||'')).trim():'(socio eliminato)'}
+function ini(s){return ((s.nome||' ')[0]+(s.cognome||' ')[0]).toUpperCase()}
+function certStato(s){const d=daysTo(s.certScad);if(d===null)return['Certificato ?','b-mut'];if(d<0)return['Certificato scaduto','b-bad'];if(d<=30)return['Scade tra '+d+' gg','b-warn'];return['Certificato ok','b-ok']}
+function pagatoAnno(s){const y=today().slice(0,4);return D.quote.some(q=>q.socioId===s.id&&q.data.startsWith(y))}
+
+const ICONS={
+oggi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+soci:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6"/><path d="M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-6"/></svg>',
+presenze:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8 15l3 3 5-6"/></svg>',
+quote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="3"/><path d="M6 10v5M18 10v5"/></svg>',
+altro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>'};
+const TABS=[['oggi','Oggi'],['soci','Soci'],['presenze','Presenze'],['quote','Quote'],['altro','Altro']];
+
+function renderNav(){document.getElementById('nav').innerHTML=TABS.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')">${ICONS[k]}${l}</button>`).join('')}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function render(){renderNav();
+  document.getElementById('hTitle').textContent=D.assoc.nome||'Segreteria ASD';
+  document.getElementById('hSub').textContent=IS_PRO?'Versione Pro':(D.assoc.nome?'Segreteria ASD':'Gestione soci, presenze e quote');
+  const fab=document.getElementById('fab');
+  fab.style.display=(tab==='soci'||tab==='quote'||tab==='oggi')?'block':'none';
+  fab.onclick=tab==='soci'?()=>editSocio():tab==='quote'?()=>editQuota():()=>editScadenza();
+  ({oggi:vOggi,soci:vSoci,presenze:vPresenze,quote:vQuote,altro:vAltro})[tab]()}
+
+/* ---------- OGGI ---------- */
+function vOggi(){
+  const attivi=D.soci.filter(s=>s.attivo!==false);
+  const scaduti=attivi.filter(s=>{const d=daysTo(s.certScad);return d!==null&&d<0});
+  const inScad=attivi.filter(s=>{const d=daysTo(s.certScad);return d!==null&&d>=0&&d<=30});
+  const mese=today().slice(0,7);
+  const incMese=D.quote.filter(q=>q.data.startsWith(mese)).reduce((a,q)=>a+Number(q.importo||0),0);
+  const nonPag=attivi.filter(s=>!pagatoAnno(s));
+  const wd=new Date().getDay();
+  const corsiOggi=D.corsi.filter(c=>(c.giorni||[]).includes(wd));
+  const scad=D.scadenze.filter(s=>!s.fatto).sort((a,b)=>a.data.localeCompare(b.data)).slice(0,5);
+  let h='';
+  if(!D.soci.length&&!D.corsi.length){h+=`<div class="card"><h2>Benvenuto 👋</h2><p class="muted" style="margin:0 0 12px">Tre passi per iniziare: inserisci il nome dell'associazione, crea i corsi, aggiungi i soci. I dati restano solo su questo dispositivo.</p>
+  <div class="actions" style="margin-top:0"><button class="btn l" onclick="go('altro')">Associazione</button><button class="btn" onclick="editCorso()">Nuovo corso</button></div>
+  <button class="btn o full" style="margin-top:10px" onclick="editSocio()">Aggiungi il primo socio</button>
+  <button class="btn l full" style="margin-top:10px" onclick="demo()">Prova con dati di esempio</button></div>`}
+  h+=`<div class="stats">
+  <div class="stat" onclick="go('soci')"><b>${attivi.length}</b><span>Soci attivi</span></div>
+  <div class="stat" onclick="go('quote')"><b>${eur(incMese)}</b><span>Incassi del mese</span></div>
+  <div class="stat" onclick="sociFiltro='cert';go('soci')"><b style="color:${scaduti.length?'var(--bad)':'var(--navy)'}">${scaduti.length+inScad.length}</b><span>Certificati da rinnovare</span></div>
+  <div class="stat" onclick="sociFiltro='quota';go('soci')"><b style="color:${nonPag.length?'var(--warn)':'var(--navy)'}">${nonPag.length}</b><span>Quota ${today().slice(0,4)} non pagata</span></div></div>`;
+  h+=`<div class="card"><h2>Corsi di oggi · ${GIORNI[wd]} ${fmtD(today())}</h2>`;
+  h+=corsiOggi.length?corsiOggi.map(c=>{const k=c.id+'|'+today();const n=(D.presenze[k]||[]).length;return `<div class="row"><div class="grow"><div class="t">${esc(c.nome)}</div><div class="s">${esc(c.orario||'')} ${c.istruttore?'· '+esc(c.istruttore):''}</div></div><span class="badge ${n?'b-ok':'b-mut'}">${n} presenti</span><button class="btn l" style="padding:8px 12px" onclick="presCorso='${c.id}';presData=today();go('presenze')">Appello</button></div>`}).join(''):`<div class="empty">Nessun corso in programma oggi.${D.corsi.length?'':' <a href="#" onclick="editCorso();return false">Crea un corso</a>'}</div>`;
+  h+='</div>';
+  h+=`<div class="card"><h2>Scadenze</h2>`;
+  h+=scad.length?scad.map(s=>{const d=daysTo(s.data);const cls=d<0?'b-bad':d<=14?'b-warn':'b-mut';return `<div class="row"><div class="grow" onclick="editScadenza('${s.id}')"><div class="t">${esc(s.titolo)}</div><div class="s">${fmtD(s.data)}</div></div><span class="badge ${cls}">${d<0?'scaduta':d===0?'oggi':'tra '+d+' gg'}</span><button class="btn l" style="padding:8px 10px" onclick="fatto('${s.id}')">✓</button></div>`}).join(''):`<div class="empty">Nessuna scadenza. Tocca + per aggiungerne una.</div>`;
+  h+='</div>';
+  if(scaduti.length||inScad.length){h+=`<div class="card"><h2>Certificati medici</h2>`+[...scaduti,...inScad].slice(0,8).map(s=>{const[c,k]=certStato(s);return `<div class="row" onclick="editSocio('${s.id}')"><div class="avatar">${esc(ini(s))}</div><div class="grow"><div class="t">${esc(nomeS(s))}</div><div class="s">${fmtD(s.certScad)}</div></div><span class="badge ${k}">${c}</span></div>`}).join('')+'</div>'}
+  document.getElementById('view').innerHTML=h}
+function fatto(id){const s=D.scadenze.find(x=>x.id===id);if(!s)return;s.fatto=true;
+  if(s.ripeti){const d=new Date(s.data+'T12:00');d.setFullYear(d.getFullYear()+1);D.scadenze.push({id:uid(),titolo:s.titolo,data:d.toISOString().slice(0,10),ripeti:true,fatto:false})}
+  save();render();toast('Scadenza completata')}
+
+/* ---------- SOCI ---------- */
+function vSoci(){
+  let list=D.soci.slice().sort((a,b)=>nomeS(a).localeCompare(nomeS(b),'it'));
+  if(qSoci){const q=qSoci.toLowerCase();list=list.filter(s=>(nomeS(s)+' '+(s.tessera||'')+' '+(s.tel||'')).toLowerCase().includes(q))}
+  if(sociFiltro==='cert')list=list.filter(s=>{const d=daysTo(s.certScad);return d===null||d<=30});
+  if(sociFiltro==='quota')list=list.filter(s=>s.attivo!==false&&!pagatoAnno(s));
+  if(sociFiltro==='ex')list=list.filter(s=>s.attivo===false);else if(sociFiltro==='tutti')list=list.filter(s=>s.attivo!==false);
+  let h=`<input class="search" placeholder="Cerca per nome, tessera, telefono" value="${esc(qSoci)}" oninput="qSoci=this.value;vSociList()">
+  <div class="chips" style="margin-bottom:12px">${[['tutti','Attivi'],['cert','Certificato'],['quota','Quota da pagare'],['ex','Non attivi']].map(([k,l])=>`<button class="chip ${sociFiltro===k?'on':''}" onclick="sociFiltro='${k}';vSoci()">${l}</button>`).join('')}</div>
+  <div class="card" id="sociList"></div>`;
+  if(!IS_PRO)h+=`<p class="muted" style="text-align:center">${D.soci.length}/${FREE_LIMIT} soci nella versione gratuita</p>`;
+  document.getElementById('view').innerHTML=h;vSociList(list)}
+function vSociList(list){
+  if(!list){vSoci();const i=document.querySelector('.search');i.focus();i.setSelectionRange(i.value.length,i.value.length);return}
+  document.getElementById('sociList').innerHTML=list.length?list.map(s=>{const[c,k]=certStato(s);const p=pagatoAnno(s);
+  return `<div class="row" onclick="editSocio('${s.id}')"><div class="avatar">${esc(ini(s))}</div><div class="grow"><div class="t">${esc(nomeS(s))}</div><div class="s">${s.tessera?'Tessera '+esc(s.tessera)+' · ':''}${(s.corsi||[]).map(id=>{const c=D.corsi.find(x=>x.id===id);return c?esc(c.nome):''}).filter(Boolean).join(', ')||'Nessun corso'}</div></div>
+  <div class="right"><span class="badge ${k}">${c}</span><br><span class="badge ${p?'b-ok':'b-warn'}" style="margin-top:4px;display:inline-block">${p?'Quota ok':'Quota da pagare'}</span></div></div>`}).join(''):`<div class="empty">Nessun socio trovato.</div>`}
+function editSocio(id){
+  const s=id?Object.assign({},socio(id)):{id:null,nome:'',cognome:'',nascita:'',tel:'',email:'',tessera:'',certScad:'',corsi:[],note:'',attivo:true};
+  if(!id&&!IS_PRO&&D.soci.length>=FREE_LIMIT){proModal();return}
+  const tot=D.quote.filter(q=>q.socioId===id).reduce((a,q)=>a+Number(q.importo||0),0);
+  let pres=0;if(id)for(const k in D.presenze)if(D.presenze[k].includes(id))pres++;
+  modal(`<h3>${id?'Modifica socio':'Nuovo socio'}</h3>
+  ${id?`<p class="muted">${pres} presenze registrate · ${eur(tot)} versati in totale</p>`:''}
+  <label>Nome</label><input id="f_nome" value="${esc(s.nome)}" autocomplete="off">
+  <label>Cognome</label><input id="f_cognome" value="${esc(s.cognome)}" autocomplete="off">
+  <label>Data di nascita</label><input id="f_nascita" type="date" value="${esc(s.nascita)}">
+  <label>Telefono</label><input id="f_tel" type="tel" value="${esc(s.tel)}">
+  <label>Email</label><input id="f_email" type="email" value="${esc(s.email)}">
+  <label>Numero tessera</label><input id="f_tessera" value="${esc(s.tessera)}">
+  <label>Scadenza certificato medico</label><input id="f_cert" type="date" value="${esc(s.certScad)}">
+  <label>Corsi</label><div class="chips" id="f_corsi">${D.corsi.map(c=>`<button type="button" class="chip ${(s.corsi||[]).includes(c.id)?'on':''}" data-id="${c.id}" onclick="this.classList.toggle('on')">${esc(c.nome)}</button>`).join('')||'<span class="muted">Crea prima un corso da Presenze</span>'}</div>
+  <label>Note</label><textarea id="f_note">${esc(s.note)}</textarea>
+  <label class="check" style="color:var(--text);font-size:15px"><input type="checkbox" id="f_attivo" ${s.attivo!==false?'checked':''}> Socio attivo</label>
+  <div class="actions">${id?`<button class="btn r" onclick="delSocio('${id}')">Elimina</button>`:''}<button class="btn l" onclick="closeModal()">Annulla</button><button class="btn o" onclick="saveSocio('${id||''}')">Salva</button></div>
+  ${id&&s.tel?`<div class="actions"><a class="btn l" href="tel:${esc(s.tel)}">Chiama</a><a class="btn l" href="https://wa.me/${esc(s.tel.replace(/[^0-9]/g,'').replace(/^(?!39)/,'39'))}">WhatsApp</a></div>`:''}`)}
+function saveSocio(id){const v=i=>document.getElementById(i).value.trim();
+  if(!v('f_nome')&&!v('f_cognome')){toast('Inserisci almeno nome o cognome');return}
+  const o={nome:v('f_nome'),cognome:v('f_cognome'),nascita:v('f_nascita'),tel:v('f_tel'),email:v('f_email'),tessera:v('f_tessera'),certScad:v('f_cert'),note:v('f_note'),attivo:document.getElementById('f_attivo').checked,corsi:[...document.querySelectorAll('#f_corsi .chip.on')].map(b=>b.dataset.id)};
+  if(id)Object.assign(socio(id),o);else D.soci.push(Object.assign({id:uid()},o));
+  save();closeModal();render();toast('Socio salvato')}
+function delSocio(id){if(!confirm('Eliminare questo socio? Le quote registrate resteranno nello storico.'))return;
+  D.soci=D.soci.filter(s=>s.id!==id);for(const k in D.presenze)D.presenze[k]=D.presenze[k].filter(x=>x!==id);save();closeModal();render();toast('Socio eliminato')}
+
+/* ---------- PRESENZE ---------- */
+function vPresenze(){
+  if(!D.corsi.length){document.getElementById('view').innerHTML=`<div class="card"><div class="empty">Nessun corso. Crea il primo corso per registrare le presenze.</div><button class="btn o full" onclick="editCorso()">Nuovo corso</button></div>`;return}
+  if(!presCorso||!D.corsi.find(c=>c.id===presCorso))presCorso=D.corsi[0].id;
+  const c=D.corsi.find(x=>x.id===presCorso);const k=presCorso+'|'+presData;const pres=D.presenze[k]||[];
+  let iscritti=D.soci.filter(s=>s.attivo!==false&&(s.corsi||[]).includes(presCorso));
+  const altri=D.soci.filter(s=>s.attivo!==false&&!(s.corsi||[]).includes(presCorso)&&pres.includes(s.id));
+  iscritti=[...iscritti,...altri].sort((a,b)=>nomeS(a).localeCompare(nomeS(b),'it'));
+  let h=`<div class="card"><label style="margin-top:0">Corso</label><select onchange="presCorso=this.value;vPresenze()">${D.corsi.map(x=>`<option value="${x.id}" ${x.id===presCorso?'selected':''}>${esc(x.nome)}</option>`).join('')}</select>
+  <label>Data</label><input type="date" value="${presData}" onchange="presData=this.value;vPresenze()">
+  <div class="actions"><button class="btn l" onclick="editCorso('${c.id}')">Modifica corso</button><button class="btn l" onclick="editCorso()">Nuovo corso</button></div></div>
+  <div class="card"><h2>Appello · ${pres.length}/${iscritti.length} presenti</h2>`;
+  h+=iscritti.length?iscritti.map(s=>`<label class="check"><input type="checkbox" ${pres.includes(s.id)?'checked':''} onchange="togglePres('${s.id}',this.checked)"><span class="grow"><b>${esc(nomeS(s))}</b><br><span class="muted">${certStato(s)[0]}</span></span></label>`).join(''):`<div class="empty">Nessun socio iscritto a questo corso. Assegna i corsi dalla scheda del socio.</div>`;
+  h+=`<div class="actions"><button class="btn l" onclick="tuttiPres(true)">Tutti presenti</button><button class="btn l" onclick="tuttiPres(false)">Azzera</button></div></div>`;
+  const dates=Object.keys(D.presenze).filter(x=>x.startsWith(presCorso+'|')&&D.presenze[x].length).map(x=>x.split('|')[1]).sort().reverse();
+  if(dates.length){h+=`<div class="card"><h2>Storico lezioni (${dates.length})</h2>`+dates.slice(0,12).map(d=>`<div class="row" onclick="presData='${d}';vPresenze()"><div class="grow"><div class="t">${GIORNI[new Date(d+'T12:00').getDay()]} ${fmtD(d)}</div></div><span class="badge b-mut">${D.presenze[presCorso+'|'+d].length} presenti</span></div>`).join('');
+    const ranking=iscritti.map(s=>[s,dates.filter(d=>D.presenze[presCorso+'|'+d].includes(s.id)).length]).sort((a,b)=>b[1]-a[1]);
+    h+=`<h2 style="margin-top:14px">Frequenza</h2>`+ranking.map(([s,n])=>`<div class="row"><div class="grow"><div class="t">${esc(nomeS(s))}</div></div><span class="badge ${n/dates.length>=.7?'b-ok':n/dates.length>=.4?'b-warn':'b-bad'}">${Math.round(n/dates.length*100)}% · ${n}/${dates.length}</span></div>`).join('')+'</div>'}
+  document.getElementById('view').innerHTML=h}
+function togglePres(id,on){const k=presCorso+'|'+presData;const a=D.presenze[k]||[];D.presenze[k]=on?[...new Set([...a,id])]:a.filter(x=>x!==id);save();
+  const c=document.querySelector('.card h2:not(:first-child)');vPresenze()}
+function tuttiPres(on){const k=presCorso+'|'+presData;D.presenze[k]=on?D.soci.filter(s=>s.attivo!==false&&(s.corsi||[]).includes(presCorso)).map(s=>s.id):[];save();vPresenze()}
+function editCorso(id){const c=id?D.corsi.find(x=>x.id===id):{nome:'',giorni:[],orario:'',istruttore:'',quota:''};
+  modal(`<h3>${id?'Modifica corso':'Nuovo corso'}</h3>
+  <label>Nome del corso</label><input id="c_nome" value="${esc(c.nome)}" placeholder="Es. Judo bambini">
+  <label>Giorni</label><div class="chips" id="c_giorni">${[1,2,3,4,5,6,0].map(g=>`<button type="button" class="chip ${(c.giorni||[]).includes(g)?'on':''}" data-g="${g}" onclick="this.classList.toggle('on')">${GIORNI[g]}</button>`).join('')}</div>
+  <label>Orario</label><input id="c_orario" value="${esc(c.orario)}" placeholder="Es. 17:30–18:30">
+  <label>Istruttore</label><input id="c_istr" value="${esc(c.istruttore)}">
+  <label>Quota indicativa (€)</label><input id="c_quota" type="number" inputmode="decimal" value="${esc(c.quota)}">
+  <div class="actions">${id?`<button class="btn r" onclick="delCorso('${id}')">Elimina</button>`:''}<button class="btn l" onclick="closeModal()">Annulla</button><button class="btn o" onclick="saveCorso('${id||''}')">Salva</button></div>`)}
+function saveCorso(id){const nome=document.getElementById('c_nome').value.trim();if(!nome){toast('Inserisci il nome del corso');return}
+  const o={nome,giorni:[...document.querySelectorAll('#c_giorni .chip.on')].map(b=>Number(b.dataset.g)),orario:document.getElementById('c_orario').value.trim(),istruttore:document.getElementById('c_istr').value.trim(),quota:document.getElementById('c_quota').value};
+  if(id)Object.assign(D.corsi.find(x=>x.id===id),o);else{const n={id:uid(),...o};D.corsi.push(n);presCorso=n.id}
+  save();closeModal();render();toast('Corso salvato')}
+function delCorso(id){if(!confirm('Eliminare il corso e il suo storico presenze?'))return;D.corsi=D.corsi.filter(c=>c.id!==id);for(const k in D.presenze)if(k.startsWith(id+'|'))delete D.presenze[k];D.soci.forEach(s=>s.corsi=(s.corsi||[]).filter(x=>x!==id));presCorso=null;save();closeModal();render()}
+
+/* ---------- QUOTE ---------- */
+function vQuote(){
+  const list=D.quote.filter(q=>q.data.startsWith(quoteMese)).sort((a,b)=>b.data.localeCompare(a.data));
+  const tot=list.reduce((a,q)=>a+Number(q.importo||0),0);
+  const y=quoteMese.slice(0,4);const totY=D.quote.filter(q=>q.data.startsWith(y)).reduce((a,q)=>a+Number(q.importo||0),0);
+  const byMet={};list.forEach(q=>byMet[q.metodo||'Altro']=(byMet[q.metodo||'Altro']||0)+Number(q.importo||0));
+  let h=`<div class="card"><label style="margin-top:0">Mese</label><input type="month" value="${quoteMese}" onchange="quoteMese=this.value;vQuote()">
+  <div style="display:flex;justify-content:space-between;margin-top:14px"><div><div class="muted">Incassato nel mese</div><div class="big">${eur(tot)}</div></div><div class="right"><div class="muted">Totale ${y}</div><div class="big">${eur(totY)}</div></div></div>
+  ${Object.keys(byMet).length?`<p class="muted" style="margin:10px 0 0">${Object.entries(byMet).map(([m,v])=>esc(m)+': '+eur(v)).join(' · ')}</p>`:''}</div>
+  <div class="card"><h2>Pagamenti (${list.length})</h2>`;
+  h+=list.length?list.map(q=>{const s=socio(q.socioId);return `<div class="row" onclick="editQuota('${q.id}')"><div class="grow"><div class="t">${esc(nomeS(s))}</div><div class="s">${fmtD(q.data)} · ${esc(q.causale||'Quota')} · ${esc(q.metodo||'')}</div></div><b>${eur(q.importo)}</b></div>`}).join(''):`<div class="empty">Nessun pagamento in questo mese. Tocca + per registrarne uno.</div>`;
+  h+=`</div><button class="btn l full" onclick="exportQuoteCSV()">Esporta pagamenti in CSV</button>`;
+  document.getElementById('view').innerHTML=h}
+function editQuota(id){
+  if(!D.soci.length){toast('Aggiungi prima un socio');return}
+  const q=id?D.quote.find(x=>x.id===id):{socioId:'',importo:'',data:today(),metodo:'Contanti',causale:'Quota associativa '+today().slice(0,4)};
+  const opts=D.soci.slice().sort((a,b)=>nomeS(a).localeCompare(nomeS(b),'it')).map(s=>`<option value="${s.id}" ${s.id===q.socioId?'selected':''}>${esc(nomeS(s))}</option>`).join('');
+  modal(`<h3>${id?'Modifica pagamento':'Nuovo pagamento'}</h3>
+  <label>Socio</label><select id="q_socio">${id?'':'<option value="">Scegli…</option>'}${opts}</select>
+  <label>Importo (€)</label><input id="q_imp" type="number" inputmode="decimal" step="0.01" value="${esc(q.importo)}">
+  <label>Data</label><input id="q_data" type="date" value="${esc(q.data)}">
+  <label>Causale</label><input id="q_caus" value="${esc(q.causale)}" list="causali"><datalist id="causali"><option>Quota associativa ${today().slice(0,4)}</option><option>Quota mensile corso</option><option>Iscrizione e tesseramento</option><option>Gara / evento</option><option>Contributo volontario</option></datalist>
+  <label>Metodo</label><select id="q_met">${['Contanti','Bonifico','POS / carta','Satispay','Altro'].map(m=>`<option ${m===q.metodo?'selected':''}>${m}</option>`).join('')}</select>
+  <div class="actions">${id?`<button class="btn r" onclick="delQuota('${id}')">Elimina</button>`:''}<button class="btn l" onclick="closeModal()">Annulla</button><button class="btn o" onclick="saveQuota('${id||''}')">Salva</button></div>
+  ${id?`<button class="btn l full" style="margin-top:10px" onclick="ricevuta('${id}')">Testo ricevuta da condividere</button>`:''}`)}
+function saveQuota(id){const sid=document.getElementById('q_socio').value;const imp=parseFloat(document.getElementById('q_imp').value);
+  if(!sid){toast('Scegli il socio');return}if(!(imp>0)){toast('Inserisci un importo');return}
+  const o={socioId:sid,importo:imp,data:document.getElementById('q_data').value||today(),causale:document.getElementById('q_caus').value.trim(),metodo:document.getElementById('q_met').value};
+  if(id)Object.assign(D.quote.find(x=>x.id===id),o);else D.quote.push({id:uid(),...o});
+  quoteMese=o.data.slice(0,7);save();closeModal();render();toast('Pagamento registrato')}
+function delQuota(id){if(!confirm('Eliminare questo pagamento?'))return;D.quote=D.quote.filter(q=>q.id!==id);save();closeModal();render()}
+function ricevuta(id){const q=D.quote.find(x=>x.id===id);const s=socio(q.socioId);
+  const t=`${D.assoc.nome||'Associazione'}\nRicevuta di pagamento\n\nRicevuto da: ${nomeS(s)}\nImporto: ${eur(q.importo)}\nCausale: ${q.causale||'Quota'}\nData: ${fmtD(q.data)}\nMetodo: ${q.metodo}\n\nGrazie!`;
+  modal(`<h3>Testo ricevuta</h3><p class="muted">Promemoria di pagamento da inviare al socio. Non sostituisce le ricevute fiscali eventualmente dovute.</p><textarea id="ric" style="min-height:200px">${esc(t)}</textarea><div class="actions"><button class="btn l" onclick="closeModal()">Chiudi</button><button class="btn o" onclick="shareText(document.getElementById('ric').value)">Condividi</button></div>`)}
+
+/* ---------- SCADENZE ---------- */
+const SUGG=['Rinnovo affiliazione e tesseramenti','Approvazione del rendiconto in assemblea','Rinnovo assicurazione','Iscrizione al 5 per mille (se non in elenco)','Deposito rendiconto sul registro','Rinnovo certificato DAE / corso BLSD','Rinnovo concessione impianto'];
+function editScadenza(id){const s=id?D.scadenze.find(x=>x.id===id):{titolo:'',data:'',ripeti:false};
+  modal(`<h3>${id?'Modifica scadenza':'Nuova scadenza'}</h3>
+  ${id?'':`<label>Suggerimenti</label><div class="chips">${SUGG.map(t=>`<button type="button" class="chip" onclick="document.getElementById('s_tit').value=this.textContent">${t}</button>`).join('')}</div>`}
+  <label>Descrizione</label><input id="s_tit" value="${esc(s.titolo)}">
+  <label>Data</label><input id="s_data" type="date" value="${esc(s.data)}">
+  <label class="check" style="color:var(--text);font-size:15px"><input type="checkbox" id="s_rip" ${s.ripeti?'checked':''}> Si ripete ogni anno</label>
+  <p class="muted">Le date di legge cambiano: verifica sempre le scadenze ufficiali dell'anno in corso.</p>
+  <div class="actions">${id?`<button class="btn r" onclick="delScad('${id}')">Elimina</button>`:''}<button class="btn l" onclick="closeModal()">Annulla</button><button class="btn o" onclick="saveScad('${id||''}')">Salva</button></div>`)}
+function saveScad(id){const t=document.getElementById('s_tit').value.trim(),d=document.getElementById('s_data').value;if(!t||!d){toast('Inserisci descrizione e data');return}
+  const o={titolo:t,data:d,ripeti:document.getElementById('s_rip').checked};if(id)Object.assign(D.scadenze.find(x=>x.id===id),o);else D.scadenze.push({id:uid(),fatto:false,...o});save();closeModal();render();toast('Scadenza salvata')}
+function delScad(id){D.scadenze=D.scadenze.filter(s=>s.id!==id);save();closeModal();render()}
+
+/* ---------- ALTRO ---------- */
+function vAltro(){
+  let h=`<div class="card"><h2>Associazione</h2><label style="margin-top:0">Nome</label><input value="${esc(D.assoc.nome)}" placeholder="Es. ASD Polisportiva Esempio" onchange="D.assoc.nome=this.value.trim();save();render()">
+  <label>Stagione sportiva</label><input value="${esc(D.assoc.stagione)}" placeholder="Es. 2026/2027" onchange="D.assoc.stagione=this.value.trim();save()"></div>`;
+  if(!IS_PRO)h+=`<div class="card pro"><h2>Segreteria ASD Pro</h2><p style="margin:0 0 12px;opacity:.9;font-size:14px">Soci illimitati per associazioni più grandi. La versione gratuita gestisce fino a ${FREE_LIMIT} soci con tutte le funzioni.</p><button class="btn o full" onclick="proModal()">Scopri la versione Pro</button></div>`;
+  h+=`<div class="card"><h2>Backup e dati</h2><p class="muted" style="margin-top:0">I dati sono salvati solo su questo dispositivo. Fai un backup regolare e conservalo in un posto sicuro.</p>
+  <button class="btn full" onclick="backup()">Esporta backup</button>
+  <button class="btn l full" style="margin-top:10px" onclick="importModal()">Ripristina da backup</button>
+  <button class="btn l full" style="margin-top:10px" onclick="exportSociCSV()">Esporta elenco soci (CSV)</button>
+  <button class="btn r full" style="margin-top:10px" onclick="wipe()">Cancella tutti i dati</button></div>
+  <div class="card"><h2>Risorse per le associazioni</h2><p class="muted" style="margin-top:0">Bandi e contributi aperti per ASD, APS e ODV, aggiornati ogni settimana.</p>
+  <a class="btn l full" href="https://dossierbando.it/bollettino.html" target="_blank" rel="noopener">Bollettino gratuito dei bandi</a>
+  <a class="btn l full" style="margin-top:10px" href="https://dossierbando.it/libro.html" target="_blank" rel="noopener">Guida "Bandi e finanziamenti per associazioni 2027"</a></div>
+  <div class="card"><h2>Privacy</h2><p class="muted" style="margin:0">L'app non raccoglie né invia dati: soci, presenze e pagamenti restano sul tuo dispositivo. Chi la usa è responsabile del trattamento dei dati dei propri soci. <a href="https://dossierbando.it/privacy-app.html" target="_blank" rel="noopener">Informativa completa</a>.</p></div>
+  <p class="muted" style="text-align:center">Segreteria ASD ${IS_PRO?'Pro ':''}1.0 · Dossier Bando</p>`;
+  document.getElementById('view').innerHTML=h}
+function proModal(){modal(`<h3>Segreteria ASD Pro</h3><p>La versione gratuita gestisce fino a <b>${FREE_LIMIT} soci</b>. La versione Pro, con acquisto una tantum sul Play Store, toglie il limite.</p><p class="muted">Per passare alla Pro: esporta un backup qui, installa Segreteria ASD Pro e usa "Ripristina da backup".</p><div class="actions"><button class="btn l" onclick="closeModal()">Chiudi</button><a class="btn o" href="https://play.google.com/store/apps/details?id=it.dossierbando.segreteria.pro" target="_blank" rel="noopener">Vai al Play Store</a></div>`)}
+function stamp(){return today()}
+function backup(){const data=JSON.stringify({app:'segreteria-asd',v:1,data:D});saveFile('segreteria-asd-backup-'+stamp()+'.json',data,'application/json')}
+function importModal(){modal(`<h3>Ripristina da backup</h3><p class="muted">Scegli il file di backup oppure incolla qui il suo contenuto. I dati attuali verranno sostituiti.</p><input type="file" accept=".json,application/json" onchange="readFile(this)"><label>Oppure incolla il contenuto</label><textarea id="imp"></textarea><div class="actions"><button class="btn l" onclick="closeModal()">Annulla</button><button class="btn o" onclick="doImport(document.getElementById('imp').value)">Ripristina</button></div>`)}
+function readFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>document.getElementById('imp').value=r.result;r.readAsText(f)}
+function doImport(txt){try{const o=JSON.parse(txt);const d=o.data||o;if(!Array.isArray(d.soci))throw 0;
+  if(!IS_PRO&&d.soci.length>FREE_LIMIT){toast('Il backup ha più di '+FREE_LIMIT+' soci: serve la versione Pro');return}
+  if(!confirm('Sostituire i dati attuali con quelli del backup?'))return;localStorage.setItem(KEY,JSON.stringify(d));load();closeModal();render();toast('Backup ripristinato')}catch(e){toast('File di backup non valido')}}
+function csv(rows){return rows.map(r=>r.map(x=>{x=String(x==null?'':x);return /[;"\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}).join(';')).join('\n')}
+function exportSociCSV(){const rows=[['Cognome','Nome','Nascita','Telefono','Email','Tessera','Scadenza certificato','Corsi','Attivo','Quota '+today().slice(0,4)]];
+  D.soci.forEach(s=>rows.push([s.cognome,s.nome,fmtD(s.nascita),s.tel,s.email,s.tessera,fmtD(s.certScad),(s.corsi||[]).map(id=>(D.corsi.find(c=>c.id===id)||{}).nome).filter(Boolean).join(', '),s.attivo!==false?'Sì':'No',pagatoAnno(s)?'Pagata':'Da pagare']));
+  saveFile('soci-'+stamp()+'.csv','\ufeff'+csv(rows),'text/csv')}
+function exportQuoteCSV(){const rows=[['Data','Socio','Importo','Causale','Metodo']];D.quote.slice().sort((a,b)=>a.data.localeCompare(b.data)).forEach(q=>rows.push([fmtD(q.data),nomeS(socio(q.socioId)),String(q.importo).replace('.',','),q.causale,q.metodo]));saveFile('pagamenti-'+stamp()+'.csv','\ufeff'+csv(rows),'text/csv')}
+function wipe(){if(!confirm('Cancellare TUTTI i dati dell\'app? Questa operazione non si può annullare.'))return;if(!confirm('Sei sicuro? Ti consigliamo di esportare prima un backup.'))return;localStorage.removeItem(KEY);load();render();toast('Dati cancellati')}
+function saveFile(name,content,mime){
+  if(window.Android&&Android.saveFile){const ok=Android.saveFile(name,content,mime);toast(ok?'Salvato in Download: '+name:'Salvataggio non riuscito');return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type:mime}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);toast('File scaricato')}
+function shareText(t){if(window.Android&&Android.share){Android.share(t);return}if(navigator.share){navigator.share({text:t}).catch(()=>{});return}navigator.clipboard&&navigator.clipboard.writeText(t).then(()=>toast('Testo copiato'))}
+
+/* ---------- MODAL ---------- */
+function modal(html){closeModal();const b=document.createElement('div');b.className='modal-bg';b.id='mbg';b.innerHTML=`<div class="modal">${html}</div>`;b.onclick=e=>{if(e.target===b)closeModal()};document.body.appendChild(b)}
+function closeModal(){const m=document.getElementById('mbg');if(m)m.remove()}
+window.onBackPressed=function(){if(document.getElementById('mbg')){closeModal();return true}if(tab!=='oggi'){go('oggi');return true}return false};
+
+/* ---------- DEMO ---------- */
+function demo(){const c1={id:uid(),nome:'Karate bambini',giorni:[1,3],orario:'17:00–18:00',istruttore:'M. Rossi',quota:'40'},c2={id:uid(),nome:'Ginnastica adulti',giorni:[2,4],orario:'19:00–20:00',istruttore:'L. Bianchi',quota:'35'};
+  const n=[['Giulia','Verdi'],['Marco','Neri'],['Sara','Galli'],['Luca','Conti'],['Elena','Fabbri'],['Paolo','Ricci']];
+  const add=d=>{const x=new Date();x.setDate(x.getDate()+d);return x.toISOString().slice(0,10)};
+  D.corsi=[c1,c2];D.soci=n.map((p,i)=>({id:uid(),nome:p[0],cognome:p[1],tel:'',email:'',nascita:'',tessera:String(101+i),certScad:add([-10,12,200,90,25,300][i]),corsi:[i<3?c1.id:c2.id],note:'',attivo:true}));
+  D.quote=D.soci.slice(0,4).map(s=>({id:uid(),socioId:s.id,importo:40,data:today(),causale:'Quota mensile corso',metodo:'Contanti'}));
+  D.scadenze=[{id:uid(),titolo:'Rinnovo assicurazione',data:add(20),ripeti:true,fatto:false}];
+  D.assoc.nome=D.assoc.nome||'ASD Esempio';save();render();toast('Dati di esempio caricati')}
+
+load();render();
+</script>
+</body>
+</html>
